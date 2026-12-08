@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: trinify
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false
