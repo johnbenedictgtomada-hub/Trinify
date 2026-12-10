@@ -179,6 +179,12 @@ try {
         foreach ($config['columns'] as $column) {
             if (array_key_exists($column, $input)) $data[$column] = $input[$column];
         }
+
+        // students.student_id is not auto-generated, so keep the one sent by the page
+        if ($table === 'students' && !empty($input['student_id'])) {
+            $data['student_id'] = $input['student_id'];
+        }
+
         // Null identity keys from the frontend are intentionally omitted; PostgreSQL generates them.
         if (!$data) fail('No valid fields were provided.', 422);
         foreach (['is_active', 'enrollment_open'] as $booleanColumn) {
